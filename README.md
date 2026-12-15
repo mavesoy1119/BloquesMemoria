@@ -85,7 +85,15 @@ mvnw.cmd test     # Windows
 
 ### Pruebas en la interfaz (cerrando y reabriendo la aplicación)
 
-Detalle y evidencias en [docs/pruebas.md](docs/pruebas.md). _(Completar con el resultado observado al ejecutarlas.)_
+Se ejecutaron el 15/12/2026: **13 de 13 casos cumplen**. El detalle, con una captura por caso, está en [docs/pruebas.md](docs/pruebas.md).
+
+| Prueba mínima del enunciado | Resultado en la interfaz |
+|---|---|
+| Parejas y niveles | Los tres tableros (8, 16 y 24 bloques) se crean ocultos. Dos iguales quedan visibles; dos distintos se ocultan al segundo; el clic repetido y el tercer clic durante la pausa no cuentan. Fácil se completó con 4 parejas en 8 intentos. |
+| Recuperación tras reiniciar | En Intermedio se guardó con 3 intentos y 1 pareja, se cerró la aplicación y se reabrió. Continuar recuperó el nivel, los intentos, la pareja visible en su lugar y los mismos símbolos ocultos en las mismas posiciones. La partida se completó con 8 parejas en 17 intentos. |
+| Archivos problemáticos | Sin archivo: «No hay una partida guardada. Puedes iniciar una partida nueva.» Con `partida.dat` reemplazado por texto: «El archivo de la partida guardada está dañado o no es válido…». En los dos casos Nueva partida funcionó. |
+
+Durante estas pruebas se encontró y corrigió un error: en Intermedio y Avanzado el tablero de 4 filas no cabía en la ventana. Está descrito en [docs/pruebas.md](docs/pruebas.md#corrección-encontrada-en-las-pruebas-el-tablero-no-cabía-en-la-ventana).
 
 ## Organización (MVC)
 
