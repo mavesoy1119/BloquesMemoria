@@ -122,6 +122,18 @@ public class MemoriaController {
             gridTablero.add(boton, i % columnas, i / columnas);
         }
         actualizarVista();
+        ajustarVentana();
+    }
+
+    /**
+     * La ventana toma su tamaño al abrirse, con el tablero vacío. Intermedio y Avanzado tienen
+     * cuatro filas, así que la ventana se ajusta al nuevo tablero para que los bloques no queden
+     * encima de las etiquetas ni se corte la última fila.
+     */
+    private void ajustarVentana() {
+        if (raiz.getScene() != null && raiz.getScene().getWindow() != null) {
+            raiz.getScene().getWindow().sizeToScene();
+        }
     }
 
     /** Clic en un bloque. */
